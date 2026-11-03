@@ -2,8 +2,8 @@ name: Keep Supabase Alive
 
 on:
   schedule:
-    # Esegue ogni 3 giorni alle 04:00 UTC
-    - cron: '0 4 */3 * *'
+    # Esegue ogni giorno alle 04:00 UTC per garantire sufficiente attività costante ed evitare la pausa automatica
+    - cron: '0 4 * * *'
   workflow_dispatch: # Permette di testare o avviare il workflow manualmente da GitHub
 
 jobs:

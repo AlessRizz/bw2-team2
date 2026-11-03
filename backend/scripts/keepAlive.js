@@ -10,10 +10,29 @@ async function pingPostgres(databaseUrl) {
     console.log("⏳ Connessione diretta a PostgreSQL/Supabase in corso...");
     const client = await pool.connect();
     try {
-        const res = await client.query("SELECT NOW() as server_time, version() as pg_version;");
+        // 1. Assicura l'esistenza di una tabella per tracciare i ping di keep-alive
+        await client.query(`
+            CREATE TABLE IF NOT EXISTS _keepalive (
+                id INT PRIMARY KEY,
+                last_ping TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+            );
+        `);
+
+        // 2. Esegue una scrittura reale (upsert) per generare transazioni, log WAL e attività I/O
+        const upsertRes = await client.query(`
+            INSERT INTO _keepalive (id, last_ping)
+            VALUES (1, NOW())
+            ON CONFLICT (id) DO UPDATE SET last_ping = NOW()
+            RETURNING last_ping;
+        `);
+
+        // 3. Esegue letture reali sulle tabelle dell'applicazione per aggiornare le statistiche (pg_stat_user_tables)
+        const usersCountRes = await client.query("SELECT COUNT(*) AS count FROM users;");
+        const eventsCountRes = await client.query("SELECT COUNT(*) AS count FROM events;");
+
         console.log("✅ Ping a Supabase (via PostgreSQL) eseguito con successo!");
-        console.log("🕒 Orario server database:", res.rows[0].server_time);
-        console.log("📦 Versione PostgreSQL:", res.rows[0].pg_version.split(" on ")[0]);
+        console.log("🕒 Ultimo heartbeat registrato:", upsertRes.rows[0].last_ping);
+        console.log(`📊 Dati verificati nel DB -> Utenti: ${usersCountRes.rows[0].count}, Eventi: ${eventsCountRes.rows[0].count}`);
     } finally {
         client.release();
         await pool.end();
@@ -23,7 +42,7 @@ async function pingPostgres(databaseUrl) {
 async function pingRestApi(supabaseUrl, supabaseKey) {
     console.log("⏳ Richiesta REST API a Supabase in corso...");
     const cleanUrl = supabaseUrl.replace(/\/$/, "");
-    const response = await fetch(`${cleanUrl}/rest/v1/users?select=id&limit=1`, {
+    const response = await fetch(`${cleanUrl}/rest/v1/events?select=id,title&limit=1`, {
         method: "GET",
         headers: {
             apikey: supabaseKey,
@@ -31,12 +50,12 @@ async function pingRestApi(supabaseUrl, supabaseKey) {
         }
     });
 
-    if (response.ok) {
-        console.log("✅ Ping a Supabase (via REST API) eseguito con successo! HTTP Status:", response.status);
-    } else {
+    if (!response.ok) {
         const text = await response.text();
-        console.warn(`⚠️ Risposta API non standard (HTTP ${response.status}):`, text);
+        throw new Error(`Risposta API non riuscita (HTTP ${response.status}): ${text}`);
     }
+
+    console.log("✅ Ping a Supabase (via REST API) eseguito con successo! HTTP Status:", response.status);
 }
 
 async function main() {
@@ -44,19 +63,23 @@ async function main() {
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
+    let executed = false;
+
     if (databaseUrl) {
         await pingPostgres(databaseUrl);
-        return;
+        executed = true;
     }
 
     if (supabaseUrl && supabaseKey) {
         await pingRestApi(supabaseUrl, supabaseKey);
-        return;
+        executed = true;
     }
 
-    console.error("❌ Errore: Nessuna credenziale trovata.");
-    console.error("Configura 'DATABASE_URL' oppure 'SUPABASE_URL' e 'SUPABASE_ANON_KEY' nei GitHub Secrets o nel file .env.");
-    process.exit(1);
+    if (!executed) {
+        console.error("❌ Errore: Nessuna credenziale trovata.");
+        console.error("Configura 'DATABASE_URL' oppure 'SUPABASE_URL' e 'SUPABASE_ANON_KEY' nei GitHub Secrets o nel file .env.");
+        process.exit(1);
+    }
 }
 
 main().catch((err) => {
