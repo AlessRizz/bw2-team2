@@ -18,7 +18,7 @@ function getRoleBadge(role) {
 export function DashboardProvider({ children }) {
     const navigate = useNavigate();
     const { utente, logout } = useAuth();
-    const [activeTab, setActiveTab] = useState(
+    const [selectedTab, setSelectedTab] = useState(
         () => localStorage.getItem("dashboardTab") || "profilo",
     );
 
@@ -33,23 +33,18 @@ export function DashboardProvider({ children }) {
 
     const roleBadge = getRoleBadge(user.role);
 
-    useEffect(() => {
-        if (
-            activeTab === "registrazioni" &&
-            user.role !== "admin" &&
-            user.role !== "organizer"
-        ) {
-            setActiveTab("profilo");
-            localStorage.setItem("dashboardTab", "profilo");
-            return;
-        }
+    const canManageRegistrations =
+        user.role === "admin" || user.role === "organizer";
+    const allowedTab = (tab) =>
+        tab === "registrazioni" && !canManageRegistrations ? "profilo" : tab;
+    const activeTab = allowedTab(selectedTab);
 
+    useEffect(() => {
         localStorage.setItem("dashboardTab", activeTab);
-    }, [activeTab, user.role]);
+    }, [activeTab]);
 
     const cambiaTab = (tab) => {
-        setActiveTab(tab);
-        localStorage.setItem("dashboardTab", tab);
+        setSelectedTab(allowedTab(tab));
     };
 
     const tornaAlSito = () => {

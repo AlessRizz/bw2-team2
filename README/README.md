@@ -1,3 +1,5 @@
+> Materiale storico della Build Week. Per configurare la versione attuale, segui la [guida di avvio locale](../README.md#avvio-locale).
+
 ## CIAO A TUTTI!
 
 Prima cosa da fare: aprire questo file in modalita' Anteprima! Click destro su README.MD -> Apri ANTEPRIMA! Se non lo fate non vedete le immagini dentro questo file!

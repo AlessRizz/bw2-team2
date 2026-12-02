@@ -148,9 +148,7 @@ const EventiPage = () => {
 
     const [searchParams, setSearchParams] = useSearchParams();
 
-    const [categoriaAttiva, setCategoriaAttiva] = useState(
-        searchParams.get("category") || "Tutti",
-    );
+    const categoriaAttiva = searchParams.get("category") || "Tutti";
     const filtroTesto = searchParams.get("q") || "";
     const filtroLocation = searchParams.get("location") || "";
     const filtroData = searchParams.get("date") || "";
@@ -159,10 +157,6 @@ const EventiPage = () => {
         .filter(Boolean)
         .sort();
     const locations = [...new Set(eventiData.map((e) => e.location))].sort();
-
-    useEffect(() => {
-        setCategoriaAttiva(searchParams.get("category") || "Tutti");
-    }, [searchParams]);
 
     useEffect(() => {
         const chiudiPannelli = (e) => {
@@ -191,7 +185,6 @@ const EventiPage = () => {
     };
 
     const aggiornaFiltroCategoria = (categoria) => {
-        setCategoriaAttiva(categoria);
         setSearchParams((params) => {
             const nuoviParams = new URLSearchParams(params);
 
@@ -276,7 +269,6 @@ const EventiPage = () => {
     });
 
     const resetFiltri = () => {
-        setCategoriaAttiva("Tutti");
         setSearchParams(new URLSearchParams());
     };
 

@@ -15,12 +15,6 @@ function Navbar() {
         .join(" ");
     const nomeVisualizzato = nomeCompleto || utente?.username || "Nome Utente";
     const immagineProfilo = utente?.img_profile || profilePlaceholder;
-    const ruoli = {
-        partecipant: "Utente",
-        organizer: "Organizzatore",
-        admin: "Admin",
-    };
-    const ruoloVisualizzato = ruoli[utente?.role] || "Utente";
 
     const handleLogout = () => {
         logout();

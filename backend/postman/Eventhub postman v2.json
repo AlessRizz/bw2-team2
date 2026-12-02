@@ -1111,11 +1111,11 @@
     },
     {
       "key": "adminEmail",
-      "value": "admin@test.it"
+      "value": "admin@example.test"
     },
     {
       "key": "adminPassword",
-      "value": "Admin123"
+      "value": ""
     },
     {
       "key": "organizerEmail",
