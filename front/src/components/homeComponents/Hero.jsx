@@ -21,8 +21,7 @@ function Hero() {
 
             <div className="container pb-4">
                 <p className="lead text-light fw-semibold mb-5 py-4">
-                    Eventi pubblici o privati per ogni interesse. <br /> Crea,
-                    organizza e partecipa.
+                    Demo di un progetto di gruppo. <br /> Esplora il catalogo e prova una prenotazione senza pagamenti.
                 </p>
 
                 <SearchProvider>

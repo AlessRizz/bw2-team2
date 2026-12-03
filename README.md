@@ -4,6 +4,8 @@ Piattaforma full stack per trovare e prenotare eventi e per pubblicarli come org
 
 [Apri la demo su Render](https://eventhub-f0hb.onrender.com/) · [Avvio locale](#avvio-locale) · [Guida al deploy](RENDER_DEPLOY.md)
 
+I prezzi sono illustrativi e le prenotazioni non elaborano pagamenti. I moduli newsletter e contatti simulano l'interazione senza iscrizioni o invii reali.
+
 ## Cosa fa
 
 - **Visitatori:** esplorano gli eventi per categoria, data e località, cercano per testo e consultano i dettagli.

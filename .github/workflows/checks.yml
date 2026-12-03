@@ -1,0 +1,81 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The workflow fetches this public repository without a GitHub token.
+permissions: {}
+
+jobs:
+  verify:
+    name: Frontend build and PostgreSQL smoke test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: eventhub_ci
+          POSTGRES_USER: eventhub_ci
+          POSTGRES_PASSWORD: local_ci_only
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U eventhub_ci -d eventhub_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Fetch and verify the exact GitHub revision
+        shell: bash
+        run: |
+          git init -q
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Select Node.js 24 from the runner tool cache
+        shell: bash
+        run: |
+          node_dir="$(find "${RUNNER_TOOL_CACHE:?}/node" -mindepth 1 -maxdepth 1 -type d -name '24.*' | sort -V | tail -n 1)"
+          test -n "$node_dir" && test -x "$node_dir/x64/bin/node"
+          printf '%s\n' "$node_dir/x64/bin" >> "$GITHUB_PATH"
+          "$node_dir/x64/bin/node" --version
+
+      - name: Lint and build the frontend
+        working-directory: front
+        run: |
+          npm ci
+          npm run lint
+          npm run build-css
+          npm run build
+
+      - name: Install and check the backend
+        working-directory: backend
+        run: |
+          npm ci
+          git ls-files -z '*.js' | xargs -0r -n 1 node --check
+
+      - name: Start EventHub and verify its health and catalog
+        working-directory: backend
+        shell: bash
+        env:
+          NODE_ENV: test
+          SERVER_PORT: '3000'
+          DB_HOST: 127.0.0.1
+          DB_PORT: ${{ job.services.postgres.ports[5432] }}
+          DB_NAME: eventhub_ci
+          DB_USER: eventhub_ci
+          DB_PASS: local_ci_only
+        run: |
+          JWT_SECRET="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")" node server.js > "$RUNNER_TEMP/eventhub.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          if ! curl --retry 20 --retry-delay 1 --retry-connrefused --max-time 3 --fail --silent --show-error http://127.0.0.1:3000/health > /dev/null; then
+            cat "$RUNNER_TEMP/eventhub.log" >&2
+            exit 1
+          fi
+          curl --max-time 5 --fail --silent --show-error http://127.0.0.1:3000/api/events |
+            node -e 'const r = JSON.parse(require("node:fs").readFileSync(0, "utf8")); require("node:assert/strict").deepEqual(r, { successo: true, dati: [] }); console.log("PostgreSQL catalog smoke test passed");'

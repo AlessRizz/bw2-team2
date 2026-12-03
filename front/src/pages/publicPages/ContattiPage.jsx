@@ -9,7 +9,7 @@ const ContattiPage = () => {
     useSEO({
         title: "Contatti",
         description:
-            "Contatta il team di EventHub per assistenza, informazioni o collaborazioni.",
+            "Modulo contatti dimostrativo di EventHub.",
     });
 
     const inviaMessaggio = (e) => {
@@ -27,7 +27,7 @@ const ContattiPage = () => {
         }
 
         setToast({
-            messaggio: "Grazie per averci contattato!",
+            messaggio: "Simulazione completata: nessun messaggio inviato.",
             tipo: "success",
         });
         e.currentTarget.reset();
@@ -44,9 +44,7 @@ const ContattiPage = () => {
                         Contattaci
                     </h1>
                     <p className="lead text-white">
-                        Siamo qui per aiutarti! Hai domande sui nostri eventi o
-                        hai bisogno di assistenza? Compila il modulo sottostante
-                        o utilizza i nostri recapiti.
+                        Questo modulo è dimostrativo e non invia messaggi. Se vuoi provarlo, usa solo dati di esempio.
                     </p>
                 </div>
             </div>
@@ -56,7 +54,7 @@ const ContattiPage = () => {
                     <div className="card border-0 shadow-sm h-100 p-4">
                         <div className="card-body">
                             <h3 className="h4 fw-bold mb-4">
-                                I nostri recapiti
+                                Recapiti di esempio
                             </h3>
 
                             <div className="d-flex align-items-center mb-4">
@@ -102,7 +100,7 @@ const ContattiPage = () => {
                                 </div>
                                 <div>
                                     <h5 className="mb-1 fw-semibold">Email</h5>
-                                    <p className="mb-0">info@eventhub.it</p>
+                                    <p className="mb-0">contatti@example.test</p>
                                 </div>
                             </div>
 
@@ -149,7 +147,7 @@ const ContattiPage = () => {
                     <div className="card border-0 shadow-sm p-4">
                         <div className="card-body">
                             <h3 className="h4 fw-bold mb-4">
-                                Inviaci un messaggio
+                                Prova il modulo contatti
                             </h3>
                             <form onSubmit={inviaMessaggio} noValidate>
                                 <div className="row g-3 mb-3">
@@ -240,7 +238,7 @@ const ContattiPage = () => {
                                     type="submit"
                                     className="btn btn-secondary btn-lg w-100 fw-bold"
                                 >
-                                    <i className="bi bi-send me-2"></i> Invia
+                                    <i className="bi bi-send me-2"></i> Simula invio
                                     Messaggio
                                 </button>
                             </form>

@@ -39,7 +39,7 @@ Impostazioni:
 
 ```text
 Root Directory: backend
-Build Command: npm install
+Build Command: npm ci
 Start Command: npm start
 ```
 
@@ -75,7 +75,7 @@ Impostazioni:
 
 ```text
 Root Directory: front
-Build Command: npm install && npm run build-css && npm run build
+Build Command: npm ci && npm run build-css && npm run build
 Publish Directory: dist
 ```
 
@@ -123,7 +123,7 @@ Backend:
 
 ```bash
 cd backend
-npm install
+npm ci
 npm start
 ```
 
@@ -131,7 +131,7 @@ Frontend:
 
 ```bash
 cd front
-npm install
+npm ci
 npm run build-css
 npm run dev
 ```

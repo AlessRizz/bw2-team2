@@ -7,7 +7,7 @@ import BannerOrganizzatore from "../../components/homeComponents/BannerOrganizza
 import ListEvent from "../../components/homeComponents/ListEvent";
 import ListLocations from "../../components/homeComponents/ListLocation";
 import useSEO from "../../hooks/useSEO";
-import BannerStats from "../../components/homeComponents/BannerStats";
+import DemoHighlights from "../../components/homeComponents/DemoHighlights";
 
 const HomePage = () => {
     useSEO({
@@ -19,7 +19,7 @@ const HomePage = () => {
     return (
         <div className="home-page text-light">
             <Hero />
-            <BannerStats />
+            <DemoHighlights />
             <ListEvent />
             <ListLocations />
             <ComeFunziona />
