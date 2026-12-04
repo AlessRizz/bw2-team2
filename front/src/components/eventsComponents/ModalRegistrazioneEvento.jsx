@@ -104,11 +104,15 @@ const ModalRegistrazioneEvento = ({
 
                             {!evento.is_free && (
                                 <p className="mt-3 fw-semibold">
-                                    Totale:{" "}
+                                    Totale indicativo:{" "}
                                     {(posti * Number(evento.price)).toFixed(2)}{" "}
                                     €
                                 </p>
                             )}
+
+                            <p className="text-muted mt-3 mb-0">
+                                Prenotazione dimostrativa: nessun pagamento verrà effettuato.
+                            </p>
 
                             {errore && (
                                 <div className="alert alert-danger mt-3">
@@ -132,7 +136,7 @@ const ModalRegistrazioneEvento = ({
                                 disabled={loading}
                                 onClick={handleSubmit}
                             >
-                                {loading ? "Invio..." : "Acquista"}
+                                {loading ? "Invio..." : "Conferma prenotazione"}
                             </button>
                         </div>
                     </div>

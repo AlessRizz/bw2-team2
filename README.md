@@ -4,6 +4,8 @@ Piattaforma full stack per trovare e prenotare eventi e per pubblicarli come org
 
 [Apri la demo su Render](https://eventhub-f0hb.onrender.com/) · [Avvio locale](#avvio-locale) · [Guida al deploy](RENDER_DEPLOY.md)
 
+I prezzi sono illustrativi e le prenotazioni non elaborano pagamenti. I moduli newsletter e contatti simulano l'interazione senza iscrizioni o invii reali.
+
 ## Cosa fa
 
 - **Visitatori:** esplorano gli eventi per categoria, data e località, cercano per testo e consultano i dettagli.
@@ -42,9 +44,5 @@ npm run dev
 ```
 
 Apri [`http://localhost:5173`](http://localhost:5173) e prova il catalogo eventi. Per una build di produzione: `npm run build-css && npm run build` da `front/`. Per provare il backend, consulta il [riferimento API e la collezione Postman](backend/API.md).
-
-## Team e contributi
-
-Progetto di [Ievgeniia](https://github.com/Ievgeniia23), [Santi](https://github.com/santie96), [Alessandro](https://github.com/AlessRizz) e [Giorgio](https://github.com/joxDev12). Tra i contributi di Giorgio figurano la [homepage React e la sezione hero](https://github.com/joxDev12/bw2-team2/commit/f29733d88bc4a2f1255b633607267d1d1a8ea1ca) e la [guida al deploy su Render](https://github.com/joxDev12/bw2-team2/commit/a72b39f0bbf39dde7a5a273a6c271314e623f09c).
 
 La [documentazione originale del gruppo](README/README.md) e la [scaletta](README/scaletta_progetto_EventHub.txt) sono conservate come materiali della Build Week.

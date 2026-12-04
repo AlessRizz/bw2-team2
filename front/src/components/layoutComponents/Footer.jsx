@@ -62,17 +62,17 @@ function Footer() {
                     <div className="col-md-4 mb-3 text-center text-md-start">
                         <p className="text-light mb-2">
                             <i className="bi bi-envelope-fill me-2"></i>
-                            <a
-                                href="mailto:info@eventhub.com"
+                            <NavLink
+                                to="/contatti"
                                 className="text-light text-decoration-none"
                             >
-                                info@eventhub.com
-                            </a>
+                                Modulo contatti demo
+                            </NavLink>
                         </p>
 
                         <p className="text-light mb-3">
                             <i className="bi bi-geo-alt-fill me-2"></i>
-                            P.za del Duomo, 20123 Milano MI
+                            Progetto dimostrativo di gruppo
                         </p>
                     </div>
 

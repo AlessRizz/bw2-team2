@@ -1,5 +1,5 @@
 // Sezione newsletter della homepage con campo email e call to action.
-// Serve come invito statico all'iscrizione agli aggiornamenti.
+// Dimostra la validazione locale senza iscrivere l'utente.
 import { useState } from "react";
 import ProfiloToast from "../dashboardComponents/ProfiloToast";
 
@@ -22,7 +22,7 @@ function Newsletter() {
         }
 
         setToast({
-            messaggio: "Grazie per l'iscrizione",
+            messaggio: "Simulazione completata: nessuna iscrizione effettuata.",
             tipo: "success",
         });
         e.currentTarget.reset();
@@ -40,12 +40,10 @@ function Newsletter() {
 
                         <div>
                             <h2 className="h4 text-light">
-                                Non perderti nulla!
+                                Newsletter dimostrativa
                             </h2>
                             <p className="mb-0">
-                                Iscriviti alla newsletter e ricevi i migliori
-                                eventi selezionati direttamente <br /> nella tua
-                                inbox.
+                                Prova il modulo con un indirizzo di esempio. Non viene salvato né inviato.
                             </p>
                         </div>
                     </div>
@@ -67,17 +65,16 @@ function Newsletter() {
                                     }
                                     required
                                 />
-                                <label htmlFor="newsletter">La tua email</label>
+                                <label htmlFor="newsletter">Email di esempio</label>
                             </div>
 
                             <button className="btn btn-secondary rounded-start-0">
-                                Iscriviti
+                                Prova il modulo
                             </button>
                         </form>
 
                         <p className="small text-light opacity-75 mt-2 mb-0">
-                            Nessuno spam, promesso. Puoi annullare l'iscrizione
-                            in qualsiasi momento.
+                            Non usare il tuo indirizzo reale. Nessuna email verrà inviata.
                         </p>
                     </div>
                 </div>

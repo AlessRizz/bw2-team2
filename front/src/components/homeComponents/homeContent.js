@@ -39,7 +39,7 @@ export const homeSteps = [
     {
         icon: "bi-ticket-fill",
         title: "2. Partecipa",
-        text: "Acquista biglietti in modo semplice e sicuro.",
+        text: "Prenota posti dalla scheda di un evento.",
     },
     {
         icon: "bi-stars",
@@ -56,22 +56,22 @@ export const homeSteps = [
 export const faqItems = [
     {
         id: "tickets",
-        question: "Come posso acquistare i biglietti?",
-        answer: "Per acquistare i biglietti, basta cliccare sul pulsante Acquista accanto all'evento desiderato e seguire le istruzioni.",
+        question: "Come posso prenotare un posto?",
+        answer: "Apri un evento, accedi e seleziona Registrati. Scegli il numero di posti e conferma la prenotazione.",
     },
     {
-        id: "refund",
-        question: "Posso ottenere un rimborso?",
-        answer: "Le politiche di rimborso variano in base all'evento. Controlla i dettagli dell'evento o contatta il servizio clienti.",
+        id: "payments",
+        question: "La demo accetta pagamenti?",
+        answer: "No. I prezzi sono dimostrativi e la prenotazione non effettua alcun addebito.",
     },
     {
         id: "publish",
         question: "Come posso pubblicare il mio evento?",
-        answer: "Crea un account organizzatore, entra nella dashboard e compila le informazioni richieste per pubblicare l'evento.",
+        answer: "Con un account abilitato come organizzatore, apri la dashboard e compila la scheda del nuovo evento.",
     },
     {
         id: "price",
-        question: "L'evento e' gratuito o a pagamento?",
-        answer: "La piattaforma ospita eventi gratuiti e a pagamento. Puoi usare i filtri per trovare quelli piu adatti a te.",
+        question: "Cosa indicano i prezzi nel catalogo?",
+        answer: "Il catalogo mostra esempi di eventi gratuiti e con un prezzo indicativo. Nessun prezzo viene incassato dalla demo.",
     },
 ];

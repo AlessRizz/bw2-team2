@@ -7,12 +7,12 @@ function Help() {
         <div className="card bg-soft-dark border-0 shadow-sm h-100 w-100">
             <div className="card-body text-white d-flex align-items-center justify-content-between gap-4 p-4">
                 <div>
-                    <h2 className="h4 card-title">Hai bisogno di aiuto?</h2>
+                    <h2 className="h4 card-title">Prova il modulo contatti</h2>
                     <p className="card-text">
-                        Il nostro team e' disponibile 24/7 per supportarti.
+                        È un esempio di interfaccia: il modulo non invia messaggi.
                     </p>
                     <Link to="/contatti" className="btn btn-secondary">
-                        Contattaci
+                        Apri il modulo demo
                     </Link>
                 </div>
 
